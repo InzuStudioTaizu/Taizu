@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taizu — Smart Student Portal</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/landing.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="light-mode">
+
+  <!-- Intro Splash -->
+  <div class="splash-overlay" id="splashOverlay">
+    <div class="splash-card">
+      <div class="splash-logo">
+        <div class="logo-circle" style="width:56px; height:56px; font-size:1.5rem;"><span>T</span></div>
+      </div>
+      <h2>Welcome to Taizu</h2>
+      <p class="splash-text">This app was built by <strong>Inzu Studio</strong>.</p>
+      <p class="splash-text">If you'd like to talk to the owner, <strong>Mohamed Yahya .H</strong>, reach out via email:</p>
+      <p class="splash-contact">📧 <a href="mailto:inzustudio@gmail.com">inzustudio@gmail.com</a></p>
+      <p class="splash-text">For more info about Inzu Studio, visit:</p>
+      <p class="splash-contact">🔗 <a href="https://inzu-studio.github.io/inzu-studio/" target="_blank" rel="noopener">inzu-studio.github.io/inzu-studio</a></p>
+      <button class="auth-submit-btn" onclick="closeSplash()">OK, Continue</button>
+    </div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+    <span class="theme-icon">🌙</span>
+  </button>
+
+  <!-- Landing Page -->
+  <div class="landing-wrap" id="landingPage">
+    <div class="landing-left">
+      <div class="brand-mark">
+        <div class="logo-circle">
+    <img src="E:\taizu (2)\taizu\logo.png" alt="Taizu Logo" class="logo-img">
+</div>
+        <span class="brand-name">Taizu</span>
+      </div>
+      <div class="landing-tagline">
+        <h1>Your academic life,<br/><em>organised.</em></h1>
+        <p>Attendance tracking, CGPA calculation, study timers, and task management — all in one place, built for both teachers and students.</p>
+      </div>
+      <div class="landing-features">
+        <div class="feat"><span class="feat-icon">📊</span><span>Attendance Tracking</span></div>
+        <div class="feat"><span class="feat-icon">🎓</span><span>CGPA Calculator</span></div>
+        <div class="feat"><span class="feat-icon">⏱️</span><span>Study Timer</span></div>
+        <div class="feat"><span class="feat-icon">📝</span><span>To-Do List</span></div>
+      </div>
+    </div>
+
+    <div class="landing-right">
+      <div class="role-select-card" id="roleSelectCard">
+        <h2>Who are you?</h2>
+        <p>Choose your role to continue</p>
+        <div class="role-buttons">
+          <button class="role-btn teacher-btn" onclick="selectRole('teacher')">
+            <span class="role-emoji">👨‍🏫</span>
+            <span class="role-label">Teacher</span>
+            <span class="role-sub">Upload records, manage class</span>
+          </button>
+          <button class="role-btn student-btn" onclick="selectRole('student')">
+            <span class="role-emoji">🎓</span>
+            <span class="role-label">Student</span>
+            <span class="role-sub">View records, study tools</span>
+          </button>
+        </div>
+        <div class="admin-access-link">
+          <a href="#" onclick="selectRole('admin'); return false;">Admin access</a>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="auth-card" id="authCard" style="display:none;">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+        <div class="auth-role-badge" id="authRoleBadge"></div>
+        <h2 id="authTitle">Sign In</h2>
+        <p id="authSubtitle">Enter your credentials to continue</p>
+
+        <div class="tab-row">
+          <button class="tab-btn active" id="signinTab" onclick="switchTab('signin')">Sign In</button>
+          <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <div id="signinForm">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"/>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"/>
+              <button class="pw-toggle" onclick="togglePw('loginPassword', this)">👁️</button>
+            </div>
+          </div>
+          <div class="form-error" id="loginError"></div>
+          <button class="auth-submit-btn" onclick="handleLogin()">Sign In</button>
+        </div>
+
+        <div id="signupForm" style="display:none;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="signupUsername" placeholder="Choose a username"/>
+          </div>
+          <div id="genderGroup" class="form-group" style="display:none;">
+            <label>Gender</label>
+            <select id="signupGender">
+              <option value="other">Prefer not to say</option>
+              <option value="male">Boy / Male</option>
+              <option value="female">Girl / Female</option>
+            </select>
+          </div>
+          <div id="teacherCodeGroup" class="form-group" style="display:none;">
+            <label>Teacher Access Code</label>
+            <input type="text" id="teacherCode" placeholder="Enter code issued by admin"/>
+            <small>Get this code from the app admin/owner.</small>
+          </div>
+          <div id="roomCodeGroup" class="form-group" style="display:none;">
+            <label>Class / Teacher Code</label>
+            <input type="text" id="roomCode" placeholder="Enter the code from your teacher"/>
+            <small>This connects you to your teacher's class. Ask your teacher for it.</small>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupPassword" placeholder="Create password" autocomplete="new-password"/>
+              <button class="pw-toggle" onclick="togglePw('signupPassword', this)">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupConfirm" placeholder="Repeat password" autocomplete="new-password"/>
+              <button class="pw-toggle" onclick="togglePw('signupConfirm', this)">👁️</button>
+            </div>
+          </div>
+          <div class="form-error" id="signupError"></div>
+          <button class="auth-submit-btn" onclick="handleSignup()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER DASHBOARD -->
+  <div class="app-shell" id="teacherDashboard" style="display:none;">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="teacherSidebar">
+      <div class="sidebar-brand">
+        <div class="logo-circle">
+    <img src="E:\taizu (2)\taizu\logo.png" alt="Taizu Logo" class="logo-img">
+</div>
+
+        <span>taizu</span>
+      </div>
+      <div class="sidebar-user" id="teacherUserInfo"></div>
+      <ul class="sidebar-nav">
+        <li><button class="nav-item active" data-page="t-students" onclick="teacherNav('t-students', this)">👥 Manage Students</button></li>
+        <li><button class="nav-item" data-page="t-attendance" onclick="teacherNav('t-attendance', this)">📊 Attendance</button></li>
+        <li><button class="nav-item" data-page="t-cgpa" onclick="teacherNav('t-cgpa', this)">🎓 CGPA Records</button></li>
+        <li><button class="nav-item" data-page="t-timer" onclick="teacherNav('t-timer', this)">⏱️ Study Timer</button></li>
+        <li><button class="nav-item" data-page="t-todo" onclick="teacherNav('t-todo', this)">📝 To-Do List</button></li>
+      </ul>
+      <button class="sidebar-logout" onclick="logout()">🚪 Sign Out</button>
+    </nav>
+
+    <div class="main-content">
+      <div class="topbar">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h1 class="page-title" id="teacherPageTitle">Manage Students</h1>
+        <div class="topbar-right">
+          <button class="theme-toggle-mini" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <!-- Teacher Pages -->
+      <div class="page-content" id="t-students">
+        <div id="teacherStudentsContent"></div>
+      </div>
+      <div class="page-content" id="t-attendance" style="display:none;">
+        <div id="teacherAttendanceContent"></div>
+      </div>
+      <div class="page-content" id="t-cgpa" style="display:none;">
+        <div id="teacherCGPAContent"></div>
+      </div>
+      <div class="page-content" id="t-timer" style="display:none;">
+        <div id="teacherTimerContent"></div>
+      </div>
+      <div class="page-content" id="t-todo" style="display:none;">
+        <div id="teacherTodoContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT DASHBOARD -->
+  <div class="app-shell" id="studentDashboard" style="display:none;">
+    <nav class="sidebar" id="studentSidebar">
+      <div class="sidebar-brand">
+        <div class="logo-circle sm"><span>T</span></div>
+        <span>taizu</span>
+      </div>
+      <div class="sidebar-user" id="studentUserInfo"></div>
+      <ul class="sidebar-nav">
+        <li><button class="nav-item active" data-page="s-attendance" onclick="studentNav('s-attendance', this)">📊 My Attendance</button></li>
+        <li><button class="nav-item" data-page="s-cgpa" onclick="studentNav('s-cgpa', this)">🎓 My CGPA</button></li>
+        <li><button class="nav-item" data-page="s-timer" onclick="studentNav('s-timer', this)">⏱️ Study Timer</button></li>
+        <li><button class="nav-item" data-page="s-todo" onclick="studentNav('s-todo', this)">📝 To-Do List</button></li>
+      </ul>
+      <button class="sidebar-logout" onclick="logout()">🚪 Sign Out</button>
+    </nav>
+
+    <div class="main-content">
+      <div class="topbar">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h1 class="page-title" id="studentPageTitle">My Attendance</h1>
+        <div class="topbar-right">
+          <button class="theme-toggle-mini" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="page-content" id="s-attendance">
+        <div id="studentAttendanceContent"></div>
+      </div>
+      <div class="page-content" id="s-cgpa" style="display:none;">
+        <div id="studentCGPAContent"></div>
+      </div>
+      <div class="page-content" id="s-timer" style="display:none;">
+        <div id="studentTimerContent"></div>
+      </div>
+      <div class="page-content" id="s-todo" style="display:none;">
+        <div id="studentTodoContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div class="app-shell" id="adminDashboard" style="display:none;">
+    <nav class="sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <div class="logo-circle sm"><span>T</span></div>
+        <span>taizu admin</span>
+      </div>
+      <div class="sidebar-user" id="adminUserInfo"></div>
+      <ul class="sidebar-nav">
+        <li><button class="nav-item active" data-page="a-overview" onclick="adminNav('a-overview', this)">📈 Overview</button></li>
+        <li><button class="nav-item" data-page="a-codes" onclick="adminNav('a-codes', this)">🔑 Teacher Codes</button></li>
+        <li><button class="nav-item" data-page="a-teachers" onclick="adminNav('a-teachers', this)">👨‍🏫 Teachers</button></li>
+        <li><button class="nav-item" data-page="a-students" onclick="adminNav('a-students', this)">🎓 Students</button></li>
+      </ul>
+      <button class="sidebar-logout" onclick="logout()">🚪 Sign Out</button>
+    </nav>
+
+    <div class="main-content">
+      <div class="topbar">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h1 class="page-title" id="adminPageTitle">Overview</h1>
+        <div class="topbar-right">
+          <button class="theme-toggle-mini" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="page-content" id="a-overview">
+        <div id="adminOverviewContent"></div>
+      </div>
+      <div class="page-content" id="a-codes" style="display:none;">
+        <div id="adminCodesContent"></div>
+      </div>
+      <div class="page-content" id="a-teachers" style="display:none;">
+        <div id="adminTeachersContent"></div>
+      </div>
+      <div class="page-content" id="a-students" style="display:none;">
+        <div id="adminStudentsContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal-box" id="modalBox"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/cgpa.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
